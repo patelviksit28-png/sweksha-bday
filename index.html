@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sweksha!</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  * {margin:0;padding:0;box-sizing:border-box;}
+  html, body {width:100%;height:100%;overflow:hidden;font-family:'Poppins',sans-serif;}
+  body {background: linear-gradient(135deg,#ffe6f0,#ffdce6);}
+  .page {width:100%;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:absolute;top:0;left:0;opacity:0;transition:opacity 0.8s ease;}
+  .active {opacity:1;z-index:10;}
+  h1 {font-family:'Great Vibes',cursive;font-size:64px;color:#ff1493;text-shadow:0 0 10px #fff,0 0 20px #ff69b4;animation:glow 2s ease-in-out infinite alternate;}
+  @keyframes glow {from{text-shadow:0 0 10px #fff,0 0 20px #ff69b4;}to{text-shadow:0 0 15px #fff,0 0 30px #ff1493;}}
+  h2 {font-size:32px;color:#d63384;margin:20px 0;}
+  p {font-size:18px;color:#555;max-width:600px;line-height:1.6;margin:auto;}
+  .tick {display:inline-block;background:#fff;padding:15px 20px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.08);margin:5px;}
+  .tick .num {font-size:24px;font-weight:700;color:#ff1493;}
+  .tick .label {font-size:12px;color:#666;text-transform:uppercase;}
+  .photo-frame {width:280px;height:280px;border-radius:50%;overflow:hidden;border:6px solid rgba(255,255,255,0.7);box-shadow:0 10px 25px rgba(0,0,0,0.15);margin:20px auto;transition: transform 0.5s;}
+  .photo-frame:hover {transform:scale(1.05) rotate(2deg);}
+  .photo-frame img {width:100%;height:100%;object-fit:cover;}
+  .btn {padding:12px 20px;border:none;border-radius:12px;cursor:pointer;font-weight:600;margin-top:20px;transition: transform 0.3s ease;}
+  .btn-primary {background:#ff1493;color:white;box-shadow:0 4px 12px rgba(255,20,147,0.3);}
+  .btn-primary:hover {transform:scale(1.05);}
+  .confetti {position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:5;}
+  .confetti-piece {position:absolute;width:10px;height:14px;border-radius:2px;opacity:0.9;animation:fall 3s linear forwards;}
+  @keyframes fall {to {transform:translateY(120vh) rotate(720deg);opacity:0;}}
+</style>
+</head>
+<body>
+
+<div class="confetti" id="confetti"></div>
+
+<!-- Audio element -->
+<audio id="song" src="birthday.mp3.mp3" preload="auto"></audio>
+
+<!-- Pages -->
+<div class="page active" id="page1">
+  <h1>✨ Surprise! ✨</h1>
+  <p>Click anywhere to start your birthday magic!</p>
+</div>
+
+<div class="page" id="page2">
+  <h1>Happy Birthday, Sweksha! 🎉</h1>
+</div>
+
+<div class="page" id="page3">
+  <h2>Countdown to your special day</h2>
+  <div class="tick"><div class="num" id="days">--</div><div class="label">Days</div></div>
+  <div class="tick"><div class="num" id="hours">--</div><div class="label">Hours</div></div>
+  <div class="tick"><div class="num" id="minutes">--</div><div class="label">Minutes</div></div>
+  <div class="tick"><div class="num" id="seconds">--</div><div class="label">Seconds</div></div>
+</div>
+
+<div class="page" id="page4">
+  <h2>From the Heart</h2>
+  <p>Happy Birthday, Sweksha! 💖 May your day sparkle with laughter, love, and endless magic. Every moment of today is made just for you — enjoy every second!</p>
+</div>
+
+<div class="page" id="page5">
+  <div class="photo-frame">
+    <img id="photoSlider" src="photo1.jpg" alt="Sweksha">
+  </div>
+  <button class="btn btn-primary" id="playBtn">Play Birthday Song</button>
+</div>
+
+<div class="page" id="page6">
+  <h2>Heartfelt Message</h2>
+  <p>Sweksha, you are truly one of a kind. Your kindness, laughter, and love light up everyone around you. I’m so grateful for every moment we share together. May this year bring you endless joy, love, and beautiful memories that stay with you forever.</p>
+  <p style="margin-top:20px;font-weight:600;">Thank you for being my best sister ❤️</p>
+</div>
+
+<script>
+let currentPage = 0;
+const pages = document.querySelectorAll('.page');
+
+/* ===== Page navigation ===== */
+document.body.addEventListener('click', (e) => {
+  if(e.target.id === 'playBtn') return; // Ignore button clicks
+  if(currentPage < pages.length -1){
+    pages[currentPage].classList.remove('active');
+    currentPage++;
+    pages[currentPage].classList.add('active');
+    if(currentPage === 1) spawnConfetti();
+  }
+});
+
+/* ===== Confetti ===== */
+const confettiContainer = document.getElementById('confetti');
+function spawnConfetti(){
+  const colors=['#ff69b4','#ffd1dc','#ffb6c1','#ffe6f0','#ff1493'];
+  for(let i=0;i<100;i++){
+    const el=document.createElement('div');
+    el.className='confetti-piece';
+    el.style.left=Math.random()*100+'%';
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.width=(6+Math.random()*8)+'px';
+    el.style.height=(8+Math.random()*12)+'px';
+    el.style.animationDuration=(2000+Math.random()*2000)+'ms';
+    confettiContainer.appendChild(el);
+    setTimeout(()=>el.remove(),4000);
+  }
+}
+
+/* ===== Countdown ===== */
+const birthday = new Date('2025-10-12T00:00:00');
+function updateCountdown(){
+  const now=new Date();
+  const diff=birthday-now;
+  if(diff<=0){document.getElementById('days').textContent=0;document.getElementById('hours').textContent=0;document.getElementById('minutes').textContent=0;document.getElementById('seconds').textContent=0;return;}
+  const sec=Math.floor(diff/1000)%60;
+  const min=Math.floor(diff/1000/60)%60;
+  const hrs=Math.floor(diff/1000/60/60)%24;
+  const days=Math.floor(diff/1000/60/60/24);
+  document.getElementById('days').textContent=days;
+  document.getElementById('hours').textContent=hrs;
+  document.getElementById('minutes').textContent=min;
+  document.getElementById('seconds').textContent=sec;
+}
+setInterval(updateCountdown,1000);
+
+/* ===== Music toggle button ===== */
+const playBtn = document.getElementById('playBtn');
+const song = document.getElementById('song');
+
+playBtn.addEventListener('click', () => {
+  if(song.paused){
+    song.play();
+    playBtn.textContent = 'Pause Song';
+  } else {
+    song.pause();
+    playBtn.textContent = 'Play Birthday Song';
+  }
+});
+
+/* ===== Photo Slider ===== */
+const photos = ["photo1.jpg","photo2.jpg","photo3.jpg"]; // Add more photos here
+let currentPhoto = 0;
+const slider = document.getElementById("photoSlider");
+setInterval(() => {
+  currentPhoto = (currentPhoto + 1) % photos.length;
+  slider.src = photos[currentPhoto];
+}, 3000);
+</script>
+</body>
+</html>
